@@ -14,12 +14,12 @@ model_GDGTs <- function(model_list, temp_range = -50:600, model_name = NULL){
   reported_Temp <- temp_range/10
   
   model_data <- merge(model_list, as.data.frame(reported_Temp)) %>%
-    mutate(model_gdgt0 = gdgt0_min + (gdgt0_max[1] - gdgt0_min)*exp(-(reported_Temp - gdgt0_mu)^2/(2*gdgt0_sig^2)),
-           model_gdgt1 = gdgt1_min + (gdgt1_max[1] - gdgt1_min)*exp(-(reported_Temp - gdgt1_mu)^2/(2*gdgt1_sig^2)),
-           model_gdgt2 = gdgt2_min + (gdgt2_max[1] - gdgt2_min)*exp(-(reported_Temp - gdgt2_mu)^2/(2*gdgt2_sig^2)),
-           model_gdgt3 = gdgt3_min + (gdgt3_max[1] - gdgt3_min)*exp(-(reported_Temp - gdgt3_mu)^2/(2*gdgt3_sig^2)),
-           model_cren = cren_min + (cren_max[1] - cren_min)*exp(-(reported_Temp - cren_mu)^2/(2*cren_sig^2)),
-           model_creniso = creniso_min + (creniso_max[1] - creniso_min)*exp(-(reported_Temp - creniso_mu)^2/(2*creniso_sig^2)),
+    mutate(model_gdgt0 = gdgt0_min + (gdgt0_max - gdgt0_min)*exp(-(reported_Temp - gdgt0_mu)^2/(2*gdgt0_sig^2)),
+           model_gdgt1 = gdgt1_min + (gdgt1_max - gdgt1_min)*exp(-(reported_Temp - gdgt1_mu)^2/(2*gdgt1_sig^2)),
+           model_gdgt2 = gdgt2_min + (gdgt2_max - gdgt2_min)*exp(-(reported_Temp - gdgt2_mu)^2/(2*gdgt2_sig^2)),
+           model_gdgt3 = gdgt3_min + (gdgt3_max - gdgt3_min)*exp(-(reported_Temp - gdgt3_mu)^2/(2*gdgt3_sig^2)),
+           model_cren = cren_min + (cren_max - cren_min)*exp(-(reported_Temp - cren_mu)^2/(2*cren_sig^2)),
+           model_creniso = creniso_min + (creniso_max - creniso_min)*exp(-(reported_Temp - creniso_mu)^2/(2*creniso_sig^2)),
            model_sumGDGTs = model_gdgt0+model_gdgt1+model_gdgt2+model_gdgt3+model_cren+model_creniso,
            model_gdgt0 = 100*model_gdgt0/model_sumGDGTs,
            model_gdgt1 = 100*model_gdgt1/model_sumGDGTs,
